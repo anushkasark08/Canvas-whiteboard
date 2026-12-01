@@ -1,0 +1,55 @@
+{
+  "name": "canvas",
+  "version": "1.0.0",
+  "description": "A real-time collaborative whiteboard with a built-in AI assistant",
+  "scripts": {
+    "test": "node --test tests/integration/*.test.js",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env.local --env-file-if-exists=.env apps/api/src/server.js",
+    "dev": "npm run build && npm start",
+    "test:live": "node --env-file-if-exists=.env.local --env-file-if-exists=.env tests/e2e/live-neon.mjs",
+    "test:editing": "node --test tests/e2e/editing.test.js",
+    "test:media": "node --env-file-if-exists=.env.local --env-file-if-exists=.env --test tests/e2e/media.test.js",
+    "demo:collaboration": "node scripts/demo-collaboration.mjs",
+    "test:collaboration": "node --test tests/e2e/collaboration.test.js",
+    "test:landing": "node --test tests/e2e/landing.test.js",
+    "test:assistant": "node --test tests/e2e/assistant.test.js",
+    "test:invite": "node --test tests/e2e/invite-signup.test.js"
+  },
+  "keywords": [],
+  "license": "ISC",
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1181.0",
+    "@fontsource/caveat": "^5.3.0",
+    "@fontsource/dm-sans": "^5.3.0",
+    "@langchain/core": "^1.5.4",
+    "@langchain/langgraph": "^1.8.0",
+    "@neon/auth": "^0.8.2",
+    "@neon/config": "^1.14.11",
+    "@neon/env": "^2.1.14",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jose": "^6.2.19",
+    "lucide-react": "^1.84.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "socket.io": "^4.8.4",
+    "socket.io-client": "^4.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "vite": "^7.3.8"
+  },
+  "overrides": {
+    "engine.io-client": {
+      "ws": "^8.23.1"
+    }
+  }
+}
