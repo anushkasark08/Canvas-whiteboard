@@ -1,0 +1,169 @@
+:root {
+  --ink: #16181d;
+  --ink-soft: #30343d;
+  --muted: #565b66;
+  --line: #e3e5ea;
+  --line-strong: #c6cad3;
+  --wash: #f5f6f8;
+  /* Marker orange is for drawing marks, selection, and focus. It is too light for small text. */
+  --accent: #ff4a26;
+  --danger: #a3261f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font: 15px 'DM Sans',sans-serif;
+  color: var(--ink);
+  background: var(--wash);
+}
+
+button,input,textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a,button {
+  touch-action: manipulation;
+}
+
+button,a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+button:hover,a:hover {
+  color: var(--ink);
+}
+
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+header {
+  height: 60px;
+  background: white;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 26px;
+}
+
+header strong {
+  font-size: 14px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.brand {
+  gap: 8px;
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: -.045em;
+}
+
+.brand svg,.stamp {
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+
+.stamp {
+  width: 44px;
+  height: 44px;
+}
+
+.primary,.active {
+  background: var(--ink);
+  color: white;
+  border-color: transparent;
+}
+
+.primary {
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 16px;
+}
+
+.primary:hover,.active:hover {
+  background: var(--ink-soft);
+  color: white;
+}
+
+.alert,[role=alert] {
+  color: var(--danger);
+}
+
+.alert {
+  bottom: 64px;
+  z-index: 2;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+input,textarea {
+  padding: 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+}
+
+h1 {
+  font-size: 29px;
+  letter-spacing: -.04em;
+  margin: 14px 0 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+  header {
+    padding: 0 12px;
+    gap: 9px;
+    height: 54px;
+  }
+  .primary {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+}
