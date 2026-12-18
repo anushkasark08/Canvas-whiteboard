@@ -1,0 +1,39 @@
+main:has(> .authForm) {
+  min-height: 100dvh;
+  background: #fff radial-gradient(#cfd3dc 1px, transparent 1px) 50% 0 / 22px 22px;
+}
+
+.authForm {
+  padding: 28px;
+}
+
+.authForm {
+  background: white;
+  width: min(390px,92vw);
+  margin: 10vh auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.authForm>a {
+  display: block;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.authForm p {
+  line-height: 1.5;
+}
+
+.authForm .primary {
+  width: 100%;
+}
+
+.authForm .resend {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.authForm>a.primary {
+  display: flex;
+}
